@@ -46,7 +46,7 @@ export default function App() {
 
   return (
     <div className="h-screen w-full bg-slate-900 flex flex-col items-center justify-center p-2 sm:p-4 overflow-hidden">
-      <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-8 tracking-wider text-center">Mind Reading Poker</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-8 tracking-wider text-center">Allan Mind Reader</h1>
       
       <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-8 max-w-full">
         {cards.map((card) => (
@@ -60,28 +60,43 @@ export default function App() {
         ))}
       </div>
 
-      <div className="flex gap-4 mt-auto sm:mt-0">
-        {step < 5 ? (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleVanish}
-            className="px-6 py-2 sm:px-8 sm:py-3 bg-indigo-600 text-white font-bold rounded-full shadow-lg hover:bg-indigo-500 transition-colors cursor-pointer text-sm sm:text-base"
-          >
-            Vanish
-          </motion.button>
-        ) : (
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleReset}
-            className="px-6 py-2 sm:px-8 sm:py-3 bg-emerald-600 text-white font-bold rounded-full shadow-lg hover:bg-emerald-500 transition-colors cursor-pointer text-sm sm:text-base"
-          >
-            Play Again
-          </motion.button>
+      <div className="flex flex-col items-center gap-2 sm:gap-4 mt-auto sm:mt-0">
+        {step < 5 && (
+          <>
+            <img 
+              src="https://www.dlink.com.sg/cdn/shop/files/D-Link_logo_in_white.png" 
+              alt="D-Link Logo" 
+              className="h-6 sm:h-10 w-auto object-contain"
+              referrerPolicy="no-referrer"
+            />
+            <p className="text-indigo-400 font-medium text-sm sm:text-base animate-pulse">
+              I can read D-Linker Mind!
+            </p>
+          </>
         )}
+        <div className="flex gap-4">
+          {step < 5 ? (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleVanish}
+              className="px-6 py-2 sm:px-8 sm:py-3 bg-indigo-600 text-white font-bold rounded-full shadow-lg hover:bg-indigo-500 transition-colors cursor-pointer text-sm sm:text-base"
+            >
+              Vanish
+            </motion.button>
+          ) : (
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleReset}
+              className="px-6 py-2 sm:px-8 sm:py-3 bg-emerald-600 text-white font-bold rounded-full shadow-lg hover:bg-emerald-500 transition-colors cursor-pointer text-sm sm:text-base"
+            >
+              Play Again
+            </motion.button>
+          )}
+        </div>
       </div>
       
       <p className="mt-4 sm:mt-8 text-slate-500 text-xs sm:text-sm mb-4 sm:mb-0">
